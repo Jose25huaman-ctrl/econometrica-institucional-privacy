@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Econométrica Institucional</title>
+  <style>
+    /* ── Tokens ──────────────────────────────────────────────── */
+    :root {
+      --red:        #D12633;
+      --red-dark:   #a01e29;
+      --red-dim:    rgba(209,38,51,0.12);
+      --red-line:   rgba(209,38,51,0.25);
+      --bg:         #0d0608;
+      --bg-card:    #150a0c;
+      --bg-row:     #1a0d10;
+      --text:       #f0e8e9;
+      --muted:      #9a7f83;
+      --border:     rgba(209,38,51,0.18);
+      --radius:     14px;
+      --font-display: 'Georgia', 'Times New Roman', serif;
+      --font-body:    system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono:    'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* ── Reset ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px 72px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(209,38,51,0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 40% at 80% 110%, rgba(209,38,51,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red-line);
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow span {
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 7vw, 68px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 20px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+    }
+
+    /* ── Index / TOC ─────────────────────────────────────────── */
+    .toc-wrap {
+      max-width: 780px;
+      margin: 56px auto 0;
+      padding: 0 24px;
+    }
+
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+    }
+
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 32px;
+    }
+
+    .toc-grid a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.15s;
+    }
+
+    .toc-grid a:hover { color: var(--red); }
+
+    .toc-grid a .toc-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--red);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Main content ────────────────────────────────────────── */
+    .content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    /* ── Intro block ─────────────────────────────────────────── */
+    .intro {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.8;
+      padding: 0 0 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 64px;
+    }
+
+    .intro strong { color: var(--text); }
+
+    /* ── Sections ────────────────────────────────────────────── */
+    .section {
+      margin-bottom: 72px;
+      scroll-margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--red);
+      background: var(--red-dim);
+      border: 1px solid var(--red-line);
+      border-radius: 6px;
+      padding: 4px 9px;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .section p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 16px;
+    }
+
+    .section p strong { color: var(--text); }
+
+    /* ── Lista con flecha ────────────────────────────────────── */
+    .arrow-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .arrow-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .arrow-list li::before {
+      content: '→';
+      color: var(--red);
+      flex-shrink: 0;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .arrow-list li strong { color: var(--text); }
+
+    /* ── Tabla ───────────────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead tr {
+      background: var(--red-dim);
+    }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+
+    tbody tr:nth-child(even) { background: var(--bg-row); }
+    tbody tr:hover { background: rgba(209,38,51,0.06); }
+
+    tbody td {
+      padding: 14px 18px;
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    tbody td:first-child {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-yes {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .badge-yes::before {
+      content: '✓';
+      width: 18px; height: 18px;
+      background: rgba(74,222,128,0.15);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    /* ── Callout ─────────────────────────────────────────────── */
+    .callout {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin: 24px 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .callout strong { color: var(--text); }
+
+    /* ── Divider ─────────────────────────────────────────────── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 72px;
+    }
+
+    /* ── Contact card ────────────────────────────────────────── */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .contact-icon {
+      width: 52px; height: 52px;
+      background: var(--red-dim);
+      border: 1px solid var(--red-line);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .contact-email {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .contact-email:hover { color: var(--red); }
+
+    .contact-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    footer strong { color: var(--text); }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .toc-grid { grid-template-columns: 1fr; }
+      .contact-card { flex-direction: column; align-items: flex-start; }
+      .hero { padding: 60px 20px 56px; }
+      .toc { padding: 24px 20px; }
+      .content { padding: 48px 20px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-eyebrow"><span></span> Econométrica Institucional</div>
+  <h1>Política de<br><em>Privacidad</em></h1>
+  <p class="hero-sub">CEU · PEU · Preparación universitaria en Perú</p>
+  <div class="hero-meta">
+    <span class="meta-pill">Versión 1.0</span>
+    <span class="meta-pill">Última actualización: 18 de junio de 2026</span>
+    <span class="meta-pill">iOS · Android</span>
+  </div>
+</header>
+
+<!-- ── TOC ───────────────────────────────────────────────────── -->
+<nav class="toc-wrap" aria-label="Índice">
+  <div class="toc">
+    <p class="toc-label">Contenido</p>
+    <div class="toc-grid">
+      <a href="#s1"><span class="toc-num">01</span> Información que recopilamos</a>
+      <a href="#s2"><span class="toc-num">02</span> Cómo usamos tus datos</a>
+      <a href="#s3"><span class="toc-num">03</span> Terceros y proveedores</a>
+      <a href="#s4"><span class="toc-num">04</span> Notificaciones</a>
+      <a href="#s5"><span class="toc-num">05</span> Compras y suscripciones</a>
+      <a href="#s6"><span class="toc-num">06</span> Retención de datos</a>
+      <a href="#s7"><span class="toc-num">07</span> Tus derechos</a>
+      <a href="#s8"><span class="toc-num">08</span> Menores de edad</a>
+      <a href="#s9"><span class="toc-num">09</span> Cambios a esta política</a>
+      <a href="#s10"><span class="toc-num">10</span> Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Content ───────────────────────────────────────────────── -->
+<main class="content">
+
+  <p class="intro">
+    <strong>Econométrica Institucional</strong> ("nosotros", "nuestro") es una aplicación móvil de preparación académica para programas de extensión universitaria <strong>CEU y PEU</strong> en Perú, disponible en iOS (App Store) y Android (Google Play). Esta Política de Privacidad describe cómo recopilamos, usamos y protegemos la información personal de nuestros usuarios.<br><br>
+    Al usar Econométrica Institucional, aceptas las prácticas descritas en esta política. Si no estás de acuerdo, por favor deja de usar la aplicación.
+  </p>
+
+  <!-- 01 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Información que recopilamos</h2>
+    </div>
+    <p>Recopilamos la siguiente información cuando usas Econométrica Institucional:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dato</th>
+            <th>Descripción</th>
+            <th>Vinculado al usuario</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nombre y correo</td>
+            <td>Al registrarte con email o Sign in with Apple</td>
+            <td><span class="badge-yes">Sí</span></td>
+          </tr>
+          <tr>
+            <td>UID de cuenta</td>
+            <td>Identificador único generado al crear tu cuenta</td>
+            <td><span class="badge-yes">Sí</span></td>
+          </tr>
+          <tr>
+            <td>Datos de onboarding</td>
+            <td>Semestre, carrera e institución CEU/PEU seleccionada (opcionales)</td>
+            <td><span class="badge-yes">Sí</span></td>
+          </tr>
+          <tr>
+            <td>Historial de quizzes</td>
+            <td>Resultados, puntajes, rondas y fechas de práctica</td>
+            <td><span class="badge-yes">Sí</span></td>
+          </tr>
+          <tr>
+            <td>Métricas de rendimiento</td>
+            <td>Racha de estudio, precisión por materia e institución</td>
+            <td><span class="badge-yes">Sí</span></td>
+          </tr>
+          <tr>
+            <td>Datos de compra</td>
+            <td>Plan adquirido (gestionado por Apple/Google; no accedemos a datos de tarjeta)</td>
+            <td><span class="badge-yes">Sí</span></td>
+          </tr>
+          <tr>
+            <td>Preferencias de notificaciones</td>
+            <td>Configuración de recordatorios de práctica diaria</td>
+            <td><span class="badge-yes">Sí</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Importante:</strong> No recopilamos datos de ubicación, cámara, micrófono, contactos ni información de salud. No realizamos seguimiento entre aplicaciones (cross-app tracking) ni compartimos datos con redes publicitarias.
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 02 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Cómo usamos tus datos</h2>
+    </div>
+    <p>Usamos tu información exclusivamente para:</p>
+    <ul class="arrow-list">
+      <li>Crear y gestionar tu cuenta de usuario</li>
+      <li>Guardar y sincronizar tu progreso entre dispositivos</li>
+      <li>Personalizar el contenido según tu institución CEU/PEU y curso seleccionado</li>
+      <li>Mostrar estadísticas y métricas de rendimiento académico</li>
+      <li>Enviarte recordatorios de práctica diaria (si los activas)</li>
+      <li>Procesar y verificar tus compras o suscripciones</li>
+      <li>Mejorar el contenido, los quizzes y la experiencia de la app</li>
+    </ul>
+    <div class="callout">
+      <strong>No usamos tus datos para publicidad personalizada dirigida a terceros ni los vendemos bajo ninguna circunstancia.</strong>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 03 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Terceros y proveedores</h2>
+    </div>
+    <p>Econométrica Institucional utiliza los siguientes servicios de terceros como procesadores de datos:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Proveedor</th>
+            <th>Función</th>
+            <th>Política de privacidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Firebase (Google)</td>
+            <td>Autenticación, base de datos Firestore y sincronización</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">Ver política</a></td>
+          </tr>
+          <tr>
+            <td>Apple (Sign in with Apple)</td>
+            <td>Autenticación en iOS</td>
+            <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">Ver política</a></td>
+          </tr>
+          <tr>
+            <td>Google (Sign in with Google)</td>
+            <td>Autenticación en Android</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">Ver política</a></td>
+          </tr>
+          <tr>
+            <td>Apple App Store</td>
+            <td>Procesamiento de pagos y suscripciones iOS</td>
+            <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">Ver política</a></td>
+          </tr>
+          <tr>
+            <td>Google Play</td>
+            <td>Procesamiento de pagos y suscripciones Android</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">Ver política</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Estos proveedores actúan como procesadores bajo nuestras instrucciones y están sujetos a sus propias políticas de privacidad.</p>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 04 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Notificaciones</h2>
+    </div>
+    <p>Econométrica Institucional usa <strong>notificaciones locales</strong> — generadas directamente en tu dispositivo, sin pasar por servidores externos — para enviarte recordatorios de práctica diaria con preguntas de los cursos de tu institución CEU/PEU.</p>
+    <ul class="arrow-list">
+      <li>Solicitamos tu permiso explícito antes de enviar cualquier notificación</li>
+      <li>El permiso se pide al finalizar el proceso de configuración inicial</li>
+      <li>Puedes desactivarlas en cualquier momento desde los Ajustes de tu dispositivo</li>
+      <li>No usamos notificaciones para publicidad ni contenido comercial</li>
+      <li>La frecuencia máxima es de una notificación diaria a las 10:30 AM</li>
+      <li>Las preguntas incluidas son solo de dificultad fácil o media</li>
+    </ul>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 05 -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Compras y suscripciones</h2>
+    </div>
+    <p>Econométrica Institucional ofrece compras opcionales para acceder a funciones premium:</p>
+    <ul class="arrow-list">
+      <li><strong>Plan Mensual</strong> — suscripción de renovación automática mensual</li>
+      <li><strong>Plan Trimestral</strong> — suscripción de renovación automática trimestral</li>
+      <li><strong>Plan Anual</strong> — suscripción de renovación automática anual</li>
+      <li><strong>Pro de por vida</strong> — pago único sin renovación</li>
+    </ul>
+    <div class="callout">
+      <strong>Importante:</strong> Todos los pagos son procesados por Apple App Store (iOS) o Google Play (Android). Econométrica Institucional nunca accede a los datos de tu tarjeta de crédito ni información bancaria. Las suscripciones pueden cancelarse en cualquier momento desde la configuración de tu cuenta en la tienda correspondiente. Las suscripciones se renuevan automáticamente salvo que las canceles al menos 24 horas antes del fin del periodo vigente.
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 06 -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Retención de datos</h2>
+    </div>
+    <p>Conservamos tu información mientras tu cuenta esté activa. Si eliminas tu cuenta:</p>
+    <ul class="arrow-list">
+      <li>Tus datos de perfil, historial de quizzes y métricas son eliminados de nuestros servidores dentro de los <strong>30 días siguientes</strong></li>
+      <li>Los datos de autenticación son eliminados de Firebase Auth de forma inmediata</li>
+      <li>Las preguntas en caché local se eliminan al desinstalar la aplicación</li>
+      <li>Puedes solicitar la eliminación directamente desde la app en <strong>Perfil → Cerrar sesión</strong> y contactándonos</li>
+    </ul>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 07 -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Tus derechos</h2>
+    </div>
+    <p>Como usuario tienes los siguientes derechos sobre tus datos personales:</p>
+    <ul class="arrow-list">
+      <li><strong>Acceso:</strong> puedes ver tus datos desde tu perfil en la app en cualquier momento</li>
+      <li><strong>Corrección:</strong> puedes actualizar tu nombre, carrera, semestre e institución CEU/PEU en cualquier momento</li>
+      <li><strong>Eliminación:</strong> puedes eliminar tu cuenta y todos tus datos desde la app</li>
+      <li><strong>Portabilidad:</strong> puedes solicitar una copia de tus datos escribiéndonos</li>
+      <li><strong>Oposición:</strong> puedes desactivar notificaciones y funciones opcionales en cualquier momento desde Ajustes</li>
+    </ul>
+    <p>Para ejercer cualquiera de estos derechos, contáctanos en la dirección indicada en la sección 10.</p>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 08 -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Menores de edad</h2>
+    </div>
+    <p>Econométrica Institucional está dirigida a <strong>usuarios de 17 años o más</strong>, principalmente estudiantes universitarios y egresados que se preparan para concursos CEU/PEU en instituciones reguladoras del Perú.</p>
+    <p>No recopilamos intencionadamente información de menores de 13 años. Si detectamos que un menor ha creado una cuenta, la eliminaremos de inmediato.</p>
+    <p>Si eres padre o tutor y crees que tu hijo ha proporcionado información personal, contáctanos para que podamos eliminarla a la brevedad.</p>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 09 -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Cambios a esta política</h2>
+    </div>
+    <p>Podemos actualizar esta Política de Privacidad ocasionalmente. Cuando lo hagamos, actualizaremos la fecha de "última actualización" en la parte superior de esta página. Para cambios significativos, te notificaremos dentro de la app.</p>
+    <p>Te recomendamos revisar esta política periódicamente. El uso continuado de Econométrica Institucional después de cualquier cambio implica la aceptación de la nueva política.</p>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 10 -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>Contacto</h2>
+    </div>
+    <p>Si tienes preguntas sobre esta Política de Privacidad, quieres ejercer tus derechos o necesitas eliminar tus datos, contáctanos:</p>
+
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <p class="contact-label">Correo de privacidad</p>
+        <a class="contact-email" href="mailto:econometrica.app@gmail.com">econometrica.app@gmail.com</a>
+        <p class="contact-note">Tiempo de respuesta: máximo 5 días hábiles.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer>
+  <p><strong>Econométrica Institucional</strong> &nbsp;·&nbsp; Desarrollado por JossDev &nbsp;·&nbsp; © 2026 Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
